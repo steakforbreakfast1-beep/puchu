@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090806">
+<title>পুচু — একটি অদৃশ্য জাদুঘর</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#090806;
+  --paper:#eee7d8;
+  --muted:#aaa092;
+  --gold:#b99a62;
+  --gold2:#d8bd83;
+  --line:rgba(185,154,98,.35);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--paper);
+  font-family:'Noto Serif Bengali',serif;
+  overflow-x:hidden;
+}
+
+/* Cinematic atmosphere */
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:20;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(185,154,98,.08), transparent 32%),
+    radial-gradient(circle at 50% 100%, rgba(255,210,130,.035), transparent 35%);
+}
+
+.noise{
+  position:fixed;inset:0;pointer-events:none;z-index:19;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#particles{position:fixed;inset:0;pointer-events:none;z-index:18;overflow:hidden}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;
+  background:#d7c59e;opacity:0;animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translate3d(0,30px,0);opacity:0}
+  15%{opacity:.35}
+  80%{opacity:.18}
+  100%{transform:translate3d(20px,-100vh,0);opacity:0}
+}
+
+section{
+  min-height:100vh;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;padding:55px 22px;
+}
+.container{width:100%;max-width:820px;text-align:center}
+
+/* Entrance */
+#entrance{
+  min-height:100svh;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(181,145,82,.12), transparent 24%),
+    radial-gradient(ellipse at 50% 52%, rgba(255,221,160,.035), transparent 48%),
+    #090806;
+}
+.entrance-light{
+  position:absolute;width:230px;height:230px;border-radius:50%;
+  left:50%;top:45%;transform:translate(-50%,-50%);
+  background:rgba(202,165,94,.08);filter:blur(45px);
+  animation:breath 5s ease-in-out infinite;
+}
+@keyframes breath{
+  0%,100%{transform:translate(-50%,-50%) scale(.8);opacity:.45}
+  50%{transform:translate(-50%,-50%) scale(1.15);opacity:.9}
+}
+.museum-label{
+  letter-spacing:5px;font-size:11px;color:var(--gold);
+  margin-bottom:28px;text-transform:uppercase;
+}
+.title{
+  font-size:clamp(42px,12vw,82px);font-weight:500;
+  letter-spacing:3px;line-height:1.35;margin-bottom:15px;
+  text-shadow:0 0 35px rgba(210,180,120,.08);
+}
+.subtitle{
+  color:var(--muted);font-size:15px;line-height:2.1;
+  max-width:520px;margin:auto;
+}
+.enter-btn{
+  margin-top:45px;padding:16px 36px;border:1px solid var(--gold);
+  background:rgba(0,0,0,.2);color:#d8c39b;font-family:inherit;
+  font-size:13px;letter-spacing:2px;cursor:pointer;
+  transition:.6s;position:relative;overflow:hidden;
+}
+.enter-btn:before{
+  content:"";position:absolute;left:-100%;top:0;width:100%;height:100%;
+  background:rgba(185,154,98,.14);transition:.6s;
+}
+.enter-btn:hover:before{left:0}
+.enter-btn span{position:relative}
+
+/* General */
+.museum-section{background:#0b0a08}
+.room-number{color:var(--gold);font-size:11px;letter-spacing:4px;margin-bottom:20px}
+.room-title{font-size:clamp(30px,8vw,58px);font-weight:500;line-height:1.4;margin-bottom:30px}
+.room-text{color:#bdb5a7;font-size:16px;line-height:2.2;max-width:670px;margin:auto}
+.divider{width:60px;height:1px;background:#8e7548;margin:35px auto}
+.highlight{color:var(--gold2);font-size:25px;margin:25px 0}
+.fade{opacity:0;transform:translateY(28px);transition:opacity 1.3s ease,transform 1.3s ease}
+.fade.visible{opacity:1;transform:translateY(0)}
+
+/* Portrait */
+.portrait-frame{
+  width:min(280px,75vw);height:min(360px,95vw);
+  border:10px solid #5d4b31;outline:2px solid #a88a55;outline-offset:-18px;
+  margin:0 auto 40px;display:flex;align-items:center;justify-content:center;
+  background:#11100d;box-shadow:0 20px 70px rgba(0,0,0,.45);
+}
+.portrait-inner{color:#665d50;font-size:11px;letter-spacing:2px;line-height:2}
+
+/* Closed room */
+.closed-room{background:#080807}
+.door{
+  width:min(260px,72vw);height:430px;
+  background:linear-gradient(90deg,#20170f,#3a2a1a,#1d150e);
+  border:3px solid #765d38;box-shadow:0 0 60px rgba(0,0,0,.7);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+}
+.door-text{letter-spacing:3px;color:#b69a67;font-size:13px}
+.door-sub{margin-top:20px;font-size:12px;color:#8e877c}
+
+/* Letter */
+.letter{
+  background:#e6ddc9;color:#332b20;max-width:520px;margin:auto;
+  padding:45px 30px;box-shadow:0 15px 60px rgba(0,0,0,.5);
+}
+.letter-title{font-family:Georgia,serif;letter-spacing:4px;margin-bottom:30px}
+.letter p{font-size:16px;line-height:2.2}
+
+/* Timeline */
+.timeline{margin:40px auto;max-width:500px}
+.year{
+  border-bottom:1px solid #302a20;padding:18px 10px;
+  display:flex;justify-content:space-between;color:#777066
+}
+.year span:first-child{color:#b49a68}
+
+/* Prayer */
+.lamp{
+  width:90px;height:90px;margin:0 auto 35px;border-radius:50%;
+  background:radial-gradient(circle,#e6c77c 0%,#6c5128 35%,transparent 70%);
+  filter:blur(1px);animation:glow 2.5s infinite alternate;
+}
+@keyframes glow{from{transform:scale(.95);opacity:.65}to{transform:scale(1.1);opacity:1}}
+
+/* Final */
+#final{background:#050504}
+.final-name{font-size:clamp(40px,12vw,75px);color:#e2c993;margin-bottom:25px}
+.final-message{font-size:17px;line-height:2.3;color:#bcb4a7}
+.closed{margin-top:50px;color:#6f6659;letter-spacing:4px;font-size:11px}
+
+
+/* Photo Gallery */
+.photo-gallery{
+  width:min(680px,92vw);
+  margin:0 auto 42px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.photo-card{
+  position:relative;
+  aspect-ratio:1/1;
+  overflow:hidden;
+  background:#11100d;
+  border:1px solid rgba(185,154,98,.45);
+  box-shadow:0 18px 45px rgba(0,0,0,.45);
+}
+.photo-card:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid rgba(216,189,131,.22);
+  z-index:2;
+  pointer-events:none;
+}
+.photo-card img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  filter:saturate(.88) contrast(.96);
+  transition:transform .8s ease,filter .8s ease;
+}
+.photo-card:hover img{
+  transform:scale(1.06);
+  filter:saturate(1) contrast(1);
+}
+@media(max-width:600px){
+  .photo-gallery{gap:9px}
+  .photo-card:before{inset:5px}
+}
+
+@media(max-width:600px){
+  .room-text{font-size:15px}
+  .letter{padding:35px 22px}
+}
+</style>
+</head>
+
+<body>
+<div class="noise"></div>
+<div id="particles"></div>
+
+<!-- ENTRANCE -->
+<section id="entrance">
+  <div class="entrance-light"></div>
+  <div class="container fade">
+    <div class="museum-label">A LITTLE DIGITAL MUSEUM</div>
+    <h1 class="title">একটি ছোট্ট<br>জাদুঘর</h1>
+    <p class="subtitle">
+      একজন মানুষের জন্য,<br>
+      যে জানে না—<br>
+      সে কারও স্মৃতিতে কতটা জায়গা নিয়ে আছে।
+    </p>
+    <button class="enter-btn" onclick="enterMuseum()"><span>ENTER MUSEUM</span></button>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section id="welcome" class="museum-section">
+  <div class="container fade">
+    <div class="room-number">WELCOME</div>
+    <h2 class="room-title">স্বাগতম</h2>
+    <div class="divider"></div>
+    <p class="room-text">
+      এই জাদুঘরে কোনো ছবি নেই।<br><br>
+      কারণ ছবিতে একজন মানুষকে দেখা যায়,<br>
+      কিন্তু সবসময় বোঝা যায় না।<br><br>
+      তাই এখানে ছবি নেই।<br>
+      আছে কিছু সময়,<br>
+      কিছু স্মৃতি,<br>
+      কিছু নীরবতা।
+    </p>
+  </div>
+</section>
+
+<!-- ROOM 01 -->
+<section class="museum-section">
+  <div class="container fade">
+    <div class="room-number">GALLERY 01</div>
+    <h2 class="room-title">যেদিন তুমি এসেছিলে</h2>
+    <div class="divider"></div>
+    <p class="room-text">
+      ২৩ সেপ্টেম্বর ২০০৬।<br><br>
+      পৃথিবী তার নিজের নিয়মে চলছিল।<br>
+      মানুষ নিজের নিজের জীবনে ব্যস্ত ছিল।<br>
+      খবরের কাগজ বের হয়েছিল,<br>
+      বৃষ্টি হয়েছিল,<br>
+      দিন পেরিয়ে রাত হয়েছিল।
+    </p>
+    <div class="highlight">কিন্তু সেদিন আরও একটি ঘটনা ঘটেছিল।</div>
+    <p class="room-text">
+      বাঁকুড়ার সুবর্ণতোড় গ্রামে<br>
+      একটি ছোট্ট গল্প শুরু হয়েছিল।
+    </p>
+  </div>
+</section>
+
+<!-- ROOM 02 -->
+<section class="museum-section">
+  <div class="container fade">
+    <div class="room-number">GALLERY 02</div>
+    <h2 class="room-title">একটি ছোট্ট মেয়ে</h2>
+    <div class="divider"></div>
+    <p class="room-text">
+      একদিন এই ছোট্ট মেয়েটি বড় হবে।<br><br>
+      তার পৃথিবী বদলাবে।<br>
+      তার চারপাশ বদলাবে।<br>
+      সময় বদলাবে।<br><br>
+      কিন্তু তার ছোটবেলার<br>
+      কিছু বাচ্চামি—<br>
+      হয়তো কোনো এক মানুষের কাছে<br>
+      সবচেয়ে সুন্দর স্মৃতিগুলোর একটি হয়ে থাকবে।
+    </p>
+  </div>
+</section>
+
+<!-- ROOM 03 -->
+<section class="museum-section">
+  <div class="container fade">
+    <div class="room-number">GALLERY 03</div>
+    <div class="photo-gallery">
+      <div class="photo-card">
+        <img src="photo1.jpg" alt="Puchu memory 1" loading="eager">
+      </div>
+      <div class="photo-card">
+        <img src="photo2.jpg" alt="Puchu memory 2" loading="eager">
+      </div>
+      <div class="photo-card">
+        <img src="photo3.jpg" alt="Puchu memory 3" loading="eager">
+      </div>
+      <div class="photo-card">
+        <img src="photo4.jpg" alt="Puchu memory 4" loading="eager">
+      </div>
+    </div>
+    <h2 class="room-title">একটি ছবির ঘর</h2>
+    <p class="room-text">কিছু স্মৃতি শব্দে বলা যায় না।<br>কিছু মুহূর্ত শুধু দেখলেই বোঝা যায়।</p>
+    <div class="highlight">তোমার হাসি।</div>
+    <p class="room-text">
+      এই চারটি ছবি শুধু ছবি নয়—<br>
+      আমার কাছে এগুলো কিছু সুন্দর মুহূর্ত,<br>
+      যেগুলো চুপচাপ মনে থেকে যায়।
+    </p>
+  </div>
+</section>
+
+<!-- CLOSED ROOM -->
+<section class="closed-room">
+  <div class="container fade">
+    <div class="door">
+      <div class="door-text">EXHIBIT CLOSED</div>
+      <div class="door-sub">কিছু দরজা খোলা আমার অধিকার নয়।</div>
+    </div>
+  </div>
+</section>
+
+<!-- UNSENT -->
+<section class="museum-section">
+  <div class="container fade">
+    <div class="room-number">GALLERY 05</div>
+    <div class="letter">
+      <div class="letter-title">UNSENT</div>
+      <p>
+        কিছু কথা বলা হয়নি।<br><br>
+        হয়তো বলার দরকারও নেই।<br><br>
+        আজ শুধু জন্মদিন।
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section class="museum-section">
+  <div class="container fade">
+    <div class="room-number">GALLERY 06</div>
+    <h2 class="room-title">FUTURE ARCHIVE</h2>
+    <p class="room-text">আগামী দিনের ঘরগুলো ইচ্ছা করেই খালি রাখা হয়েছে।</p>
+    <div class="timeline">
+      <div class="year"><span>2027</span><span>ARCHIVE EMPTY</span></div>
+      <div class="year"><span>2028</span><span>ARCHIVE EMPTY</span></div>
+      <div class="year"><span>2030</span><span>ARCHIVE EMPTY</span></div>
+      <div class="year"><span>2035</span><span>ARCHIVE EMPTY</span></div>
+      <div class="year"><span>2040</span><span>ARCHIVE EMPTY</span></div>
+    </div>
+    <p class="room-text">
+      কারণ ভবিষ্যৎ আমার লেখার বিষয় নয়।<br><br>
+      শুধু চাই—<br>
+      সেই ঘরগুলো আলোয় ভরে উঠুক।
+    </p>
+  </div>
+</section>
+
+<!-- PRAYER -->
+<section class="museum-section">
+  <div class="container fade">
+    <div class="room-number">GALLERY 07</div>
+    <div class="lamp"></div>
+    <h2 class="room-title">THE UNSEEN PRAYER</h2>
+    <div class="divider"></div>
+    <p class="room-text">
+      কিছু প্রার্থনা কাউকে শোনানোর জন্য করা হয় না।<br><br>
+      কেউ জানুক বা না জানুক—<br>
+      প্রার্থনা করা যায়।<br><br>
+      এই বছরও শুধু একটি প্রার্থনা।
+    </p>
+    <div class="highlight">ভালো থেকো।</div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+  <div class="container fade">
+    <div class="final-name">পুচু</div>
+    <p class="final-message">
+      শুভ জন্মদিন।<br><br>
+      এই জাদুঘরের কোনো ticket price নেই।<br>
+      কোনো reply প্রয়োজন নেই।<br><br>
+      শুধু একবার ঘুরে গেলে<br>
+      প্রদর্শনীটি সম্পূর্ণ হবে।
+    </p>
+    <div class="closed">MUSEUM CLOSED</div>
+  </div>
+</section>
+
+<script>
+function createParticles(){
+  const box=document.getElementById('particles');
+  for(let i=0;i<34;i++){
+    const p=document.createElement('span');
+    p.className='particle';
+    p.style.left=Math.random()*100+'%';
+    p.style.top=(80+Math.random()*25)+'%';
+    p.style.animationDuration=(9+Math.random()*14)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    p.style.width=(1+Math.random()*2)+'px';
+    p.style.height=p.style.width;
+    box.appendChild(p);
+  }
+}
+createParticles();
+
+const elements=document.querySelectorAll('.fade');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add('visible');
+  });
+},{threshold:.15});
+elements.forEach(el=>observer.observe(el));
+
+function enterMuseum(){
+  document.getElementById('welcome').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
